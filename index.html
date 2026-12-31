@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>計算機網路期末考刷題神器｜CH3 & CH4 隨機 60 題</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #263349;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --code-bg: #0b1220;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --ok: #16a34a;
+      --ok-soft: rgba(22, 163, 74, 0.12);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --code-bg: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    code {
+      background: var(--code-bg);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      word-break: break-all;
+    }
+    .math { font-family: ui-serif, Georgia, Cambria, serif; font-weight: 600; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .head-row {
+      max-width: 780px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand {
+      font-size: 16px; font-weight: 800; letter-spacing: 0.3px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .brand small { font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; }
+    .head-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .tabs {
+      max-width: 780px; margin: 8px auto 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .tab-btn {
+      background: var(--card-2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    main {
+      max-width: 780px; margin: 0 auto;
+      padding: 12px 12px 104px;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .controls-grid {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px;
+    }
+    .chip {
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+    .chip.danger { color: var(--err); border-color: var(--err); background: var(--err-soft); }
+    .chip.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+    .sub-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .toggle-label {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; color: var(--text);
+    }
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
+    }
+    .stat-val { font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .progress-wrap {
+      height: 7px; background: var(--card-2); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok));
+      width: 0%; transition: width 0.25s ease;
+    }
+    .q-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .badge.ch3 { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+    [data-theme="light"] .badge.ch3 { color: #7e22ce; }
+    .badge.ch4 { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    [data-theme="light"] .badge.ch4 { color: #047857; }
+    .star-btn {
+      background: none; border: 1px solid var(--border); border-radius: 10px;
+      color: var(--muted); padding: 5px 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .star-btn.starred { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+    .q-text {
+      font-size: 17px; font-weight: 700; margin: 4px 0 16px;
+      letter-spacing: 0.2px;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%; text-align: left;
+      background: var(--card-2); color: var(--text);
+      border: 2px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; font-size: 15.5px; line-height: 1.5;
+      display: flex; align-items: flex-start; gap: 11px;
+      cursor: pointer; transition: 0.12s;
+    }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-key {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: var(--accent);
+    }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-soft); }
+    .opt-btn.wrong .opt-key { background: var(--err); color: #fff; border-color: var(--err); }
+    .exp-box {
+      margin-top: 16px; padding: 14px;
+      border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card-2);
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .exp-title {
+      font-size: 15px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .exp-title.ok { color: var(--ok); }
+    .exp-title.err { color: var(--err); }
+    .exp-source { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .exp-list { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
+    .exp-list li { margin-bottom: 6px; }
+    .exp-list li.sub-item { margin-left: 14px; color: var(--muted); }
+    .exp-box p { margin: 6px 0; font-size: 14.5px; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-inner {
+      max-width: 780px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px;
+    }
+    .nav-btn {
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    /* 題號抽屜 Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.6); display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 780px; max-height: 78vh; overflow-y: auto;
+      background: var(--card); border-radius: 20px 20px 0 0;
+      padding: 16px; border-top: 1px solid var(--border);
+    }
+    .q-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px;
+    }
+    @media (min-width: 540px) { .q-grid { grid-template-columns: repeat(10, 1fr); } }
+    .q-cell {
+      padding: 9px 0; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text); cursor: pointer;
+      position: relative;
+    }
+    .q-cell.current { border: 2px solid var(--accent); }
+    .q-cell.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    .q-cell.err { background: var(--err-soft); color: var(--err); border-color: var(--err); }
+    .q-cell.picked { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .q-cell .dot {
+      position: absolute; top: 2px; right: 4px; font-size: 9px; color: var(--warn);
+    }
+    /* 重點速查頁 */
+    .search-input {
+      width: 100%; padding: 11px 14px; font-size: 15px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); margin-bottom: 12px;
+    }
+    details.study-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    details.study-card summary {
+      cursor: pointer; font-weight: 800; font-size: 15.5px; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    details.study-card summary::-webkit-details-marker { display: none; }
+    .study-ul { margin: 10px 0 2px; padding-left: 18px; font-size: 14.5px; }
+    .study-ul li { margin-bottom: 8px; }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+    .exam-banner {
+      background: var(--warn-soft); border: 1px solid var(--warn); color: var(--text);
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <div class="brand">📡 計算機網路刷題 <small>CH3·CH4 不考補充</small></div>
+      <div class="head-actions">
+        <button class="icon-btn" id="themeBtn" title="切換亮/暗模式">☀️ 亮色</button>
+        <button class="icon-btn" id="resetBtn" title="清除作答紀錄">🔄 重設</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabQuiz">📝 互動測驗 (60題)</button>
+      <button class="tab-btn" id="tabNotes">📖 考前重點速查</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 測驗分頁 -->
+    <section id="viewQuiz">
+      <div class="panel">
+        <div class="controls-grid" id="filterBar">
+          <button class="chip active" data-filter="ALL">全部 (60)</button>
+          <button class="chip" data-filter="CH3">CH3 (29)</button>
+          <button class="chip" data-filter="CH4">CH4 (31)</button>
+          <button class="chip danger" data-filter="WRONG" id="wrongChip">錯題 (0)</button>
+          <button class="chip warn" data-filter="STAR" id="starChip">收藏 (0)</button>
+        </div>
+        <div class="sub-controls">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <label class="toggle-label">
+              <input type="checkbox" id="examModeToggle" />
+              模擬考模式（交卷才看解答）
+            </label>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="icon-btn" id="shuffleBtn">🔀 隨機洗牌（題目＋選項）</button>
+            <button class="icon-btn hidden" id="submitExamBtn" style="background:var(--ok);color:#fff;border-color:var(--ok);">✅ 交卷評分</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box"><div class="stat-val" id="statProg">0/60</div><div class="stat-lbl">已作答</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--ok)" id="statOk">0</div><div class="stat-lbl">答對</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--err)" id="statErr">0</div><div class="stat-lbl">答錯</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--accent)" id="statRate">0%</div><div class="stat-lbl">正確率</div></div>
+      </div>
+      <div class="progress-wrap" style="margin-bottom:12px;"><div class="progress-fill" id="progFill"></div></div>
+
+      <div id="examResultBanner" class="exam-banner hidden"></div>
+
+      <div class="panel" id="questionCard"></div>
+    </section>
+
+    <!-- 重點速查分頁 -->
+    <section id="viewNotes" class="hidden">
+      <div class="exam-banner">
+        <span>⏰ <strong>12/31(四) 19:00 SF549</strong>｜原子筆作答、帶學生證、禁帶手機與智慧手錶</span>
+      </div>
+      <input type="search" class="search-input" id="noteSearch" placeholder="🔍 搜尋關鍵字（例：V.92、MX、::ffff、Bridge、CIDR、NAT...）" />
+      <div id="notesContainer"></div>
+    </section>
+  </main>
+
+  <!-- 底部單手導覽列 -->
+  <div class="bottom-nav" id="bottomNav">
+    <div class="bottom-inner">
+      <button class="nav-btn" id="prevBtn">⬅️ 上一題</button>
+      <button class="nav-btn" id="drawerBtn">📋 1 / 60</button>
+      <button class="nav-btn primary" id="nextBtn">下一題 ➡️</button>
+    </div>
+  </div>
+
+  <!-- 題號快速跳轉抽屜 -->
+  <div class="modal-backdrop" id="drawerModal">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>快速跳轉題目（點擊題號）</strong>
+        <button class="icon-btn" id="closeDrawerBtn">關閉 ✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">綠＝答對｜紅＝答錯｜藍＝模擬考已選｜★＝已收藏</div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "chapter": "CH3", "source": "CH3 p.24–25（3-2 匯流排拓樸）", "questionHtml": "下列關於「匯流排拓樸（Bus Topology）」兩端加裝「終端電阻器（Terminator）」的主要目的為何？", "options": [{"key": "A", "html": "放大訊號強度以延長傳輸距離"}, {"key": "B", "html": "防止網路訊號反彈回來造成干擾"}, {"key": "C", "html": "自動分配區域網路內各電腦的 IP 位址"}, {"key": "D", "html": "將同軸纜線轉換為光纖訊號"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：匯流排拓樸（Bus Topology）所有設備連接在同一條共用線路（同軸纜線），開始及結束兩端必須加裝<strong>終端電阻器（Terminator）</strong>，以吸收抵達端點的訊號，<strong>防止訊號反彈回來造成干擾</strong>。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) 放大訊號是<strong>中繼器（Repeater）</strong>的功能。</li><li class=\"sub-item\">(C) 自動分配 IP 是 <strong>DHCP</strong> 的功能。</li><li class=\"sub-item\">(D) 與光電轉換無關。</li></ul>"}, {"id": 2, "chapter": "CH4", "source": "CH4 p.48–51（4-4.1 IPv6 表示規則）", "questionHtml": "關於 IPv6 位址簡寫規則，下列哪一個 IPv6 位址的縮寫是<strong>錯誤</strong>的？", "options": [{"key": "A", "html": "<code>E021:6B1:32:D:0:0:4688:74C9</code>"}, {"key": "B", "html": "<code>E021::D:0:0:688:C9</code>"}, {"key": "C", "html": "<code>E021::D::688:C9</code>"}, {"key": "D", "html": "<code>E023::5:688</code>"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：IPv6 對 <code>0</code> 的縮寫規則有二：(1) 每組前導 <code>0</code> 可省略（全 <code>0</code> 至少留一個 <code>0</code>）；(2) 雙冒號 <code>::</code> 代表 1 組或多組連續 <code>0</code>，但<strong>整個位址中只限出現 1 次</strong>！選項 (C) <code>E021::D::688:C9</code> 出現了<strong>兩次</strong> <code>::</code>，無法唯一還原每處省略了幾組 <code>0</code>，故錯誤。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) 正確（僅做前導 0 省略）。</li><li class=\"sub-item\">(B)(D) 皆僅使用一次 <code>::</code>，完全合法。</li></ul>"}, {"id": 3, "chapter": "CH3", "source": "CH3 p.63（表 3-2 ADSL 上網服務分類）", "questionHtml": "若一間企業需要架設 DNS、Web、Mail、FTP 等網站伺服器，在申請 ADSL 上網服務時，最適合採用哪一種方式？", "options": [{"key": "A", "html": "非固定制，透過 PPPoE 每次撥號認證"}, {"key": "B", "html": "固定制，取得固定的 IP 位址"}, {"key": "C", "html": "Cable Modem，由 ISP 隨機指定 IP"}, {"key": "D", "html": "傳統窄頻 56kbps 撥接數據機"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：企業、公司行號或高階專業用戶若需架設 DNS、Web、Mail、FTP 等網站伺服器，必須申請 <strong>ADSL 固定制</strong>以取得<strong>固定 IP 位址</strong>，外部使用者才能穩定連線。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) 非固定制適合一般使用者，每次透過 <strong>PPPoE</strong> 帳密認證取得動態 IP。</li><li class=\"sub-item\">(C) Cable Modem 的 IP 由 ISP 指定，課本明確指出不適合架設伺服器。</li></ul>"}, {"id": 4, "chapter": "CH4", "source": "CH4 p.10, p.55–56（IPv4 等級與 RFC 1918 私有 IP）", "questionHtml": "下列哪一個 IPv4 位址屬於 <strong>Class B</strong>，且同時屬於 RFC 1918 規範的<strong>私有 IP 位址（Private IP）</strong>？", "options": [{"key": "A", "html": "<code>10.12.34.56</code>"}, {"key": "B", "html": "<code>172.20.15.8</code>"}, {"key": "C", "html": "<code>172.32.10.1</code>"}, {"key": "D", "html": "<code>192.168.1.100</code>"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：RFC 1918 規範之 Class B 私有 IP 範圍為 <strong><code>172.16.0.0 ~ 172.31.255.255</code></strong>（遮罩 <code>255.240.0.0</code>），<code>172.20.15.8</code> 落在此範圍內。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) <code>10.12.34.56</code> 是 <strong>Class A</strong> 私有 IP（<code>10.0.0.0 ~ 10.255.255.255</code>）。</li><li class=\"sub-item\">(C) <code>172.32.10.1</code> 已超出 <code>.31</code>，屬於公有 IP（超常考陷阱！）。</li><li class=\"sub-item\">(D) <code>192.168.1.100</code> 是 <strong>Class C</strong> 私有 IP（<code>192.168.0.0 ~ 192.168.255.255</code>）。</li></ul>"}, {"id": 5, "chapter": "CH3", "source": "CH3 p.88–89（3-3.7 閘道器）", "questionHtml": "關於 OSI 參考模型與網路設備的對應關係，下列哪一個設備屬於<strong>多功能七層設備（Layer 1 ～ Layer 7）</strong>，負責連結不同通訊協定的網路並進行協定轉換？", "options": [{"key": "A", "html": "路由器（Router）"}, {"key": "B", "html": "橋接器（Bridge）"}, {"key": "C", "html": "交換器（Switch）"}, {"key": "D", "html": "閘道器（Gateway）"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>閘道器（Gateway）</strong>屬於<strong>多功能的七層設備（Layer 1 ~ 7）</strong>，用於連結 2 個以上<strong>不同通訊協定</strong>（例如 IPX ↔ TCP）的網路，負責協定轉換與封包格式解釋。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) 路由器：Layer 3（看 IP 選路）。</li><li class=\"sub-item\">(B) 橋接器：Layer 1 + Layer 2（同協定區網、看 MAC）。</li><li class=\"sub-item\">(C) 交換器：L2 Switch 為 Layer 1 + Layer 2（L3 Switch 到 Layer 3）。</li></ul>"}, {"id": 6, "chapter": "CH4", "source": "CH4 p.42（表 4-6 DNS MX 記錄）", "questionHtml": "在 DNS 區域檔案（zone file）的資源記錄（Resource Record, RR）中，若同時設定了以下兩筆記錄：<br><code>gmail.com IN MX 11 mail1.gmail.com</code><br><code>gmail.com IN MX 22 mail2.gmail.com</code><br>當有外部電子郵件寄往 <code>gmail.com</code> 時，系統會如何處理？", "options": [{"key": "A", "html": "優先傳送至 <code>mail1.gmail.com</code>，因優先序號愈小優先權愈高"}, {"key": "B", "html": "優先傳送至 <code>mail2.gmail.com</code>，因優先序號愈大優先權愈高"}, {"key": "C", "html": "同時複製兩份郵件分別傳送給 <code>mail1</code> 與 <code>mail2</code>"}, {"key": "D", "html": "該語法是用來指定 DNS 主機的別名，與郵件收發無關"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<code>MX</code>（Mail Exchanger）記錄指定郵件伺服器與備用主機，格式為 <code>伺服器名稱 IN MX 優先序號 郵件伺服器</code>。<strong>核心考點：優先序號「愈小」優先權「愈高」</strong>，因此 <code>11</code> (<code>mail1</code>) 優先於 <code>22</code> (<code>mail2</code>)；只有當 <code>mail1</code> 失敗時才切換至 <code>mail2</code>。</li><li><strong>選項註解</strong>：(D) 別名是 <code>CNAME</code>，指定 DNS 主機是 <code>NS</code>。</li></ul>"}, {"id": 7, "chapter": "CH3", "source": "CH3 p.56（V.92 標準三大功能）", "questionHtml": "使用傳統窄頻數據機上網時，<strong>V.92 標準</strong>的哪一項功能可以讓使用者在上網途中接聽或撥打電話，網路只會暫停而不須斷線？", "options": [{"key": "A", "html": "Quick Connect（快速撥號）"}, {"key": "B", "html": "Modem on Hold（MOH，持續連線不中斷）"}, {"key": "C", "html": "V.44 壓縮技術"}, {"key": "D", "html": "PPPoE 認證機制"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：V.92 三大功能：</li><li class=\"sub-item\">1. <strong>Quick Connect</strong>：記錄初次連線資訊，下次 <strong>8～10 秒</strong>內連上。</li><li class=\"sub-item\">2. <strong>Modem on Hold（MOH，持續連線不中斷）</strong>：上網時可接聽或撥打電話，網路暫停不須斷線。</li><li class=\"sub-item\">3. <strong>Upstream（V.44 壓縮）</strong>：上傳由 31.2kbps 提升至 <strong>48kbps</strong>。</li></ul>"}, {"id": 8, "chapter": "CH4", "source": "CH4 p.64–65（4-4.2 IPv6 封包傳遞方式）", "questionHtml": "關於 IPv4 與 IPv6 的封包傳播方式，下列敘述何者<strong>正確</strong>？", "options": [{"key": "A", "html": "IPv6 新增了廣播（Broadcast）機制以取代多點廣播"}, {"key": "B", "html": "IPv6 保留了 Unicast、Multicast 與 Broadcast 三種方式"}, {"key": "C", "html": "IPv6 的 Anycast（任意點廣播）會將封包傳送給特定群組中距離較近、成本較低的個別主機"}, {"key": "D", "html": "IPv6 的 Unicast（單點廣播）是將封包同時傳送給整個特定群組的所有主機"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：IPv6 <strong>取消了廣播（Broadcast）</strong>，僅有 3 種傳播方式：</li><li class=\"sub-item\"><strong>Unicast（單點廣播）</strong>：傳給<strong>一台個別主機</strong>。</li><li class=\"sub-item\"><strong>Multicast（多重廣播）</strong>：傳給<strong>特定群組主機</strong>。</li><li class=\"sub-item\"><strong>Anycast（任意點廣播）</strong>：<code>= Unicast + Multicast</code>，傳給特定群組中<strong>距離近、成本低的個別主機</strong>。</li><li><strong>選項註解</strong>：(A)(B) 錯在 IPv6 無 Broadcast；(D) 描述的是 Multicast 而非 Unicast。</li></ul>"}, {"id": 9, "chapter": "CH3", "source": "CH3 p.30–32（3-2 環狀拓樸）", "questionHtml": "在「環狀拓樸（Ring Topology）」中，為什麼資料傳輸時不會發生碰撞（Collision）？", "options": [{"key": "A", "html": "因為每台電腦都各自拉一條專線到中央交換器"}, {"key": "B", "html": "因為兩端皆裝有終端電阻器吸收碰撞訊號"}, {"key": "C", "html": "因為採用記號（Token）傳遞機制，只有取得記號的電腦才能傳送資料"}, {"key": "D", "html": "因為任何兩台電腦間都有兩條以上路徑可以分流"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：環狀拓樸（Ring Topology）以單向傳送，並使用<strong>記號（Token）</strong>循環繞行，<strong>只有取得記號的電腦才能傳送資料</strong>，因此<strong>不會發生碰撞</strong>。</li><li><strong>選項註解</strong>：(A) 是星狀；(B) 是匯流排；(D) 是網狀拓樸特性。</li></ul>"}, {"id": 10, "chapter": "CH4", "source": "CH4 p.19–21（4-2 子網路遮罩與可用 IP 計算）", "questionHtml": "若某網路位址為 <code>169.25.0.0/16</code>，請問該網段的<strong>廣播位址（Broadcast Address）</strong>與<strong>可用主機 IP 數量</strong>分別為何？", "options": [{"key": "A", "html": "<code>169.25.255.255</code>；<code>65,536</code> 個"}, {"key": "B", "html": "<code>169.25.255.255</code>；<code>65,534</code> 個"}, {"key": "C", "html": "<code>169.25.255.254</code>；<code>65,534</code> 個"}, {"key": "D", "html": "<code>169.25.0.255</code>；<code>254</code> 個"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">1. <code>/16</code> 表示前 16 位元為 Net ID（<code>169.25</code>），後 16 位元為 Host ID（<code>0.0</code>）。</li><li class=\"sub-item\">2. <strong>廣播位址</strong>＝Host ID 全改為 <code>1</code> → <code>169.25.255.255</code>。</li><li class=\"sub-item\">3. <strong>可用 IP 數量</strong>＝<span class=\"math\">2<sup>16</sup> - 2 = 65,536 - 2 = 65,534</span> 個。</li><li><strong>考點註解</strong>：必須 <strong>減 2</strong>，因為 Host ID 全 0（<code>169.25.0.0</code> 網路號碼）與 Host ID 全 1（<code>169.25.255.255</code> 廣播位址）皆不可指派給主機使用。</li></ul>"}, {"id": 11, "chapter": "CH3", "source": "CH3 p.71–80（3-3.3 集線器 vs 3-3.4 交換器）", "questionHtml": "關於「集線器（Hub）」與「第 2 層交換器（L2 Switch）」的比較，下列敘述何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "集線器運作於 Layer 1（實體層），交換器運作於 Layer 1 與 Layer 2"}, {"key": "B", "html": "集線器採半雙工模式且共享頻寬，交換器採全雙工模式且各埠具獨立固定頻寬"}, {"key": "C", "html": "集線器會記錄封包中的 MAC 位址以點對點轉送，避免資料被竊取"}, {"key": "D", "html": "交換器可支援虛擬區域網路（VLAN）功能，阻絕無關的廣播訊號"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>交換器（Switch）</strong>才會記錄封包中的 <strong>MAC 位址</strong>並直接點對點轉送給目標主機；<strong>集線器（Hub）</strong>無法辨識 MAC 位址，只會用<strong>廣播</strong>方式傳給所有人，因此資料容易被有心人士竊取！故 (C) 敘述錯誤。</li></ul>"}, {"id": 12, "chapter": "CH4", "source": "CH4 p.61–62（DHCP 運作四步驟）", "questionHtml": "在 DHCP（動態主機設定協定）自動派發 IP 位址的四個運作步驟（DORA）中，正確的先後順序為何？", "options": [{"key": "A", "html": "DHCP request → DHCP offer → DHCP discover → DHCP ack"}, {"key": "B", "html": "DHCP discover → DHCP request → DHCP offer → DHCP ack"}, {"key": "C", "html": "DHCP discover → DHCP offer → DHCP request → DHCP ack"}, {"key": "D", "html": "DHCP offer → DHCP discover → DHCP ack → DHCP request"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：DHCP 運作口訣 <strong>DORA</strong>：</li><li class=\"sub-item\">1. <strong>D</strong>iscover（<code>DHCP discover</code>）：主機廣播尋找伺服器。</li><li class=\"sub-item\">2. <strong>O</strong>ffer（<code>DHCP offer</code>）：伺服器回應可提供的 IP。</li><li class=\"sub-item\">3. <strong>R</strong>equest（<code>DHCP request</code>）：主機請求使用該 IP。</li><li class=\"sub-item\">4. <strong>A</strong>ck（<code>DHCP ack</code>）：伺服器確認正式派發。</li></ul>"}, {"id": 13, "chapter": "CH3", "source": "CH3 p.64（Cable 數據機下載計算範例）", "questionHtml": "假設在無人共享頻寬的理想環境下，使用下載速率達 <strong>120Mbps</strong> 的 Cable Modem 下載一個 <strong>100MB</strong> 的檔案，大約需要幾秒鐘？", "options": [{"key": "A", "html": "約 0.83 秒"}, {"key": "B", "html": "約 6.67 秒"}, {"key": "C", "html": "約 12.5 秒"}, {"key": "D", "html": "約 15.0 秒"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">注意單位換算：<strong><code>1 Byte = 8 bits</code></strong>！</li><li class=\"sub-item\"><code>120 Mbps ÷ 8 = 15 MB/s</code>（每秒可下載 15MB）。</li><li class=\"sub-item\">下載時間 = <code>100 MB ÷ 15 MB/s</code> = <strong><code>6.67 秒</code></strong>（約不到 7 秒）。</li><li><strong>考點註解</strong>：(A) 是忘記除以 8 直接算 <code>100/120</code> 的典型陷阱！</li></ul>"}, {"id": 14, "chapter": "CH4", "source": "CH4 p.52–53（IPv4 轉 IPv6 計算）", "questionHtml": "請將 IPv4 位址 <code>192.168.11.22</code> 以「十六進位轉換法」轉換成完整的 IPv6 相容縮寫格式，下列何者正確？", "options": [{"key": "A", "html": "<code>::ffff:C0A8:0B16</code>"}, {"key": "B", "html": "<code>::0000:C0A8:1122</code>"}, {"key": "C", "html": "<code>::ffff:B0A8:0B16</code>"}, {"key": "D", "html": "<code>fe80::C0A8:0B16</code>"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">前 5 組補 <code>0</code>（縮寫為 <code>::</code>），第 6 組放 <strong><code>ffff</code></strong>。</li><li class=\"sub-item\">將 4 個十進位各自轉為 2 位十六進位（除以 16 取商與餘數）：</li><li class=\"sub-item\"><code>192</code> = <span class=\"math\">12 × 16 + 0</span> = <strong><code>C0</code></strong></li><li class=\"sub-item\"><code>168</code> = <span class=\"math\">10 × 16 + 8</span> = <strong><code>A8</code></strong></li><li class=\"sub-item\"><code>11</code> = <span class=\"math\">0 × 16 + 11</span> = <strong><code>0B</code></strong></li><li class=\"sub-item\"><code>22</code> = <span class=\"math\">1 × 16 + 6</span> = <strong><code>16</code></strong></li><li class=\"sub-item\">合併成兩組並以冒號隔開 → <strong><code>::ffff:C0A8:0B16</code></strong>。</li><li><strong>註解</strong>：十六進位對照：<code>10=A, 11=B, 12=C, 13=D, 14=E, 15=F</code>。</li></ul>"}, {"id": 15, "chapter": "CH3", "source": "CH3 p.49（3-2 混合式拓樸架構）", "questionHtml": "下列哪一種網路拓樸最適合用於「需要連結不同時期所建置的不同網路架構設備（如結合 Double Ring、Bus-Star 等）」的實務環境？", "options": [{"key": "A", "html": "匯流排拓樸（Bus Topology）"}, {"key": "B", "html": "環狀拓樸（Ring Topology）"}, {"key": "C", "html": "網狀拓樸（Mesh Topology）"}, {"key": "D", "html": "混合式拓樸（Hybrid Topology）"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>混合式拓樸（Hybrid Topology）</strong>利用網路設備將 Double Ring、Bus-Star、Ring-Star、Hierarchical Star 等互相連結，實務上經常用在<strong>連結不同時期所建置的不同網路架構設備</strong>。</li></ul>"}, {"id": 16, "chapter": "CH4", "source": "CH4 p.7–16（4-1 IPv4 五大等級）", "questionHtml": "關於 IPv4 五個位址等級（Class A ～ E）的敘述，下列何者<strong>正確</strong>？", "options": [{"key": "A", "html": "Class A 第 1 組數字範圍為 <code>0~127</code>，其中 <code>0</code> 與 <code>127</code> 皆為保留數字，未分配給國家使用"}, {"key": "B", "html": "Class C 最左邊開頭位元為 <code>10</code>，第 1 組範圍為 <code>192~223</code>"}, {"key": "C", "html": "Class D 專供多點廣播（Multicast）使用，可作為封包的來源位址（Source Address）"}, {"key": "D", "html": "Class E 第 1 組範圍為 <code>224~239</code>，專門保留給跨國大型企業申請"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：Class A 第 1 組範圍 <code>0~127</code>，其中 <code>0</code> 與 <code>127</code> 為保留數字未分配給國家。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(B) 錯：Class C 開頭位元為 <strong><code>110</code></strong>（<code>10</code> 是 Class B）。</li><li class=\"sub-item\">(C) 錯：Class D 多點廣播位址<strong>只能當目的位址，不能當來源位址</strong>。</li><li class=\"sub-item\">(D) 錯：Class E 範圍是 <strong><code>240~255</code></strong>，且是<strong>保留給實驗用</strong>（<code>224~239</code> 是 Class D）。</li></ul>"}, {"id": 17, "chapter": "CH3", "source": "CH3 p.15–19（Foxy 安全設定）", "questionHtml": "在 Foxy 等 P2P 檔案分享軟體的安全設定上，下列哪一種做法是<strong>正確且安全</strong>的？", "options": [{"key": "A", "html": "勾選「開機時啟動」，讓系統自動維護下載品質"}, {"key": "B", "html": "直接將「我的文件」設為預設分享資料夾，方便快速找到檔案"}, {"key": "C", "html": "下載完畢後只要按下視窗右上角的「X」即可完全停止背景分享"}, {"key": "D", "html": "下載完畢後須於系統工具列綠燈圖示上按右鍵選擇「結束」，並使用乾淨空白資料夾作為分享目錄"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：Foxy 安全三要點：(1) 取消開機啟動；(2) 使用乾淨空白資料夾當分享目錄並定期搬走檔案；(3) 結束時須在系統工具列<strong>綠燈圖示（代表仍在執行分享）</strong>按右鍵選「<strong>結束</strong>」，直接按右上角 <code>X</code> 仍會在背景運作。</li></ul>"}, {"id": 18, "chapter": "CH4", "source": "CH4 p.61–62（DHCP 封包細節）", "questionHtml": "當電腦尚未取得 IP 位址而發出 <code>DHCP discover</code> 封包時，該封包的「來源 IP 位址」與「目的 IP 位址」分別為何？", "options": [{"key": "A", "html": "來源：<code>127.0.0.1</code>；目的：<code>192.168.1.1</code>"}, {"key": "B", "html": "來源：<code>0.0.0.0</code>；目的：<code>255.255.255.255</code>"}, {"key": "C", "html": "來源：<code>255.255.255.255</code>；目的：<code>0.0.0.0</code>"}, {"key": "D", "html": "來源：<code>192.168.0.0</code>；目的：<code>255.255.255.0</code>"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：主機一開始還沒有 IP 位址，故來源 IP 填 <strong><code>0.0.0.0</code></strong>；因為不知道 DHCP 伺服器在哪裡，封包皆採<strong>廣播</strong>，目的 IP 填 <strong><code>255.255.255.255</code></strong>，並透過 <strong>Port number</strong> 區別。</li></ul>"}, {"id": 19, "chapter": "CH3", "source": "CH3 p.36–39（3-2 雙環狀拓樸 FDDI，非補充）", "questionHtml": "關於雙環狀網路拓樸代表 <strong>FDDI（光纖分散數據介面）</strong> 的敘述，下列何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "由美國國家標準局（ANSI）發表，標準編號為 ANSI X3T9.5"}, {"key": "B", "html": "由兩個傳輸方向相反的主環（Primary ring）與次環（Secondary ring）構成，具備高容錯性"}, {"key": "C", "html": "傳輸速率為 100Mbps，網路範圍可達 100 公里以上"}, {"key": "D", "html": "FDDI 與 FDDI-II 最主要的差別在於 FDDI-II 取消了雙環改採單環設計"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：FDDI 與 FDDI-II 皆採用雙環架構，兩者最主要的差別在於 <strong>FDDI-II 有提供「等時服務（Isochronous）」</strong>，並非取消雙環！故 (D) 錯誤。</li><li><strong>選項註解</strong>：(A)(B)(C) 皆為課本 p.36–39 紅字重點。</li></ul>"}, {"id": 20, "chapter": "CH4", "source": "CH4 p.22–24（子網路切割範例）", "questionHtml": "若將一個 Class C 網路 <code>192.168.11.0/24</code> 平均切割成 <strong>4 個子網路</strong>，則新的子網路遮罩與每個子網路的<strong>可用主機 IP 數量</strong>各為何？", "options": [{"key": "A", "html": "<code>255.255.255.128</code>；每個子網路可用 126 個 IP"}, {"key": "B", "html": "<code>255.255.255.192</code>；每個子網路可用 62 個 IP"}, {"key": "C", "html": "<code>255.255.255.192</code>；每個子網路可用 64 個 IP"}, {"key": "D", "html": "<code>255.255.255.224</code>；每個子網路可用 30 個 IP"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">1. 切成 4 個子網路 → <span class=\"math\">2<sup>2</sup> = 4</span> → 向 Host ID 左邊借 <strong>2 bits</strong>。</li><li class=\"sub-item\">2. 新遮罩最後一組二進位為 <code>11000000</code> = <code>128 + 64 = 192</code> → <strong><code>255.255.255.192</code></strong>（<code>/26</code>）。</li><li class=\"sub-item\">3. 每個子網路剩餘 Host ID 為 <span class=\"math\">8 - 2 = 6</span> bits → 可用 IP 數 = <span class=\"math\">2<sup>6</sup> - 2 = 64 - 2 = 62</span> 個。</li><li><strong>考點註解</strong>：(C) 忘記減 2（扣除網路號碼與廣播位址）是必考陷阱！</li></ul>"}, {"id": 21, "chapter": "CH3", "source": "CH3 p.99–100（無線通訊媒介：衛星）", "questionHtml": "在常見的無線通訊媒介中，哪一種技術利用離地約 <strong>36,000 公里</strong>高空的地球同步軌道作為中繼轉播站，使用 L、C、Ku、Ka 頻帶，且易受嚴重的「雨衰（rain attenuation）」影響？", "options": [{"key": "A", "html": "地面微波（Microwave）"}, {"key": "B", "html": "衛星通訊（Satellite）"}, {"key": "C", "html": "雷射（Laser）"}, {"key": "D", "html": "紅外線（Infrared）"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>衛星通訊（Satellite）</strong>利用離地 <strong>36,000 公里</strong>高空的地球同步衛星作為中繼轉播站，頻帶分為 L、C、Ku、Ka（Ka 為未來主要頻段），缺點是易受嚴重<strong>雨衰（rain attenuation）</strong>。</li></ul>"}, {"id": 22, "chapter": "CH4", "source": "CH4 p.66–68, p.76（IPv6 Unicast 三種型態）", "questionHtml": "關於 IPv6 單點廣播（Unicast）的三種位址型態，下列敘述何者<strong>正確</strong>？", "options": [{"key": "A", "html": "Link-Local Address 前綴為 <code>fc00::/7</code>，可於網際網路上傳送封包"}, {"key": "B", "html": "Unique-Local Address 前綴為 <code>fe80::/10</code>，只能在相同子網路內傳送封包"}, {"key": "C", "html": "Global Address 通常以 <code>2001::</code> 等數字 <code>2</code> 開頭，可於網際網路中傳送封包"}, {"key": "D", "html": "三種位址可傳送的範圍由大到小依序為：Link-Local &gt; Unique-Local &gt; Global"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：Global Address（全域位址）類似公開 IPv4，通常以 <code>2001::</code> 等開頭（二進位前綴 <code>001X</code>），可於網際網路傳送封包。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A)(B) 前綴寫反了！<strong>Unique-Local</strong> 才是 <code>fc00::/7</code>（區網內不同子網路間）；<strong>Link-Local</strong> 是 <code>fe80::/10</code>（僅相同子網路內），兩者皆不經 Internet。</li><li class=\"sub-item\">(D) 範圍由大到小應為：<strong>Global &gt; Unique-Local &gt; Link-Local</strong>。</li></ul>"}, {"id": 23, "chapter": "CH3", "source": "CH3 p.50–51（3-3.1 數據機）", "questionHtml": "數據機（Modem）的英文原意為 <code>modulator-demodulator</code>，請問「<strong>調變（Modulation）</strong>」與「<strong>解調（Demodulation）</strong>」分別是指什麼訊號轉換？", "options": [{"key": "A", "html": "調變：數位 → 類比；解調：類比 → 數位"}, {"key": "B", "html": "調變：類比 → 數位；解調：數位 → 類比"}, {"key": "C", "html": "調變：光訊號 → 電訊號；解調：電訊號 → 光訊號"}, {"key": "D", "html": "調變：IP 位址 → MAC 位址；解調：MAC 位址 → IP 位址"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：電腦內部是數位訊號，傳統電話線傳的是類比訊號。<strong>調變（Modulation）</strong>＝數位 → 類比；<strong>解調（Demodulation）</strong>＝類比 → 數位。</li></ul>"}, {"id": 24, "chapter": "CH4", "source": "CH4 p.34–38（DNS 申請機構與機構類別）", "questionHtml": "某公司向 ISP 申請網站網域名稱 <code>www.tzuchi.org.tw</code>，請問其中的 <code>.org</code> 與台灣地區網域名稱的管理機構分別代表什麼？", "options": [{"key": "A", "html": "商業機構；InterNIC"}, {"key": "B", "html": "網路服務供應商；TWNIC"}, {"key": "C", "html": "非營利組織；TWNIC"}, {"key": "D", "html": "教育單位；APNIC"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<code>.org</code>（organization）代表<strong>非營利組織</strong>（例：<code>www.tzuchi.org.tw</code> 慈濟）；台灣地區 <code>.tw</code> 網域由 <strong>TWNIC（台灣網路資訊中心）</strong>管理並授權 ISP 受理申請。</li><li><strong>選項註解</strong>：<code>.com</code> 商業、<code>.net</code> 網路服務供應商、<code>.edu</code> 教育；<strong>InterNIC</strong> 管理國際化網域（<code>.com</code>, <code>.net</code>, <code>.org</code>）。</li></ul>"}, {"id": 25, "chapter": "CH3", "source": "CH3 p.81–83（3-3.5 橋接器）", "questionHtml": "某網路設備具有「連結 2 個以上<strong>相同通訊協定</strong>（可為不同網路拓樸）之區域網路」的能力，運作於實體層與資料連結層，能依據 MAC 位址進行訊框過濾（filtering）與位址學習（address learning）。請問此設備為何？", "options": [{"key": "A", "html": "中繼器（Repeater）"}, {"key": "B", "html": "集線器（Hub）"}, {"key": "C", "html": "橋接器（Bridge）"}, {"key": "D", "html": "閘道器（Gateway）"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>橋接器（Bridge）</strong>連結 2 個以上<strong>相同通訊協定</strong>（可不同拓樸）的區網，運作於 Layer 1 + Layer 2，依 <strong>MAC 位址</strong>執行訊框過濾（filtering）、儲存轉送（store and forward）、位址學習（address learning）與分割網路。</li></ul>"}, {"id": 26, "chapter": "CH4", "source": "CH4 p.45（nslookup 指令）", "questionHtml": "在 Windows 的命令提示字元（DOS）環境下，若想要查詢目前預設的 DNS 伺服器資訊，以及某個網址對應的真實 IP 位址與別名（Aliases），應輸入下列哪一個指令？", "options": [{"key": "A", "html": "<code>format</code>"}, {"key": "B", "html": "<code>nslookup</code>"}, {"key": "C", "html": "<code>mkdir</code>"}, {"key": "D", "html": "<code>chkdsk</code>"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：Windows 下透過 <strong><code>nslookup</code></strong> 指令可查看目前預設（首選）DNS 伺服器與 IP，並查詢目標網址的多組 IP 與別名（Aliases）。</li></ul>"}, {"id": 27, "chapter": "CH3", "source": "CH3 p.26–29（3-2 星狀拓樸）", "questionHtml": "關於「星狀拓樸（Star Topology）」的優缺點，下列敘述何者<strong>正確</strong>？", "options": [{"key": "A", "html": "任一台單一電腦故障時，將導致整個星狀網路完全癱瘓"}, {"key": "B", "html": "中央設備（Hub 或 Switch）故障時，其他電腦仍可互相直接通訊"}, {"key": "C", "html": "安裝時所需線材比匯流排拓樸少，因此建置費用最低廉"}, {"key": "D", "html": "擴充與移動方便，且單一電腦故障時不致影響整個網路的運行"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：星狀拓樸每台電腦各自以雙絞線獨立連到中央設備（Hub/Switch），<strong>單一電腦故障不會影響其他電腦</strong>，擴充移動容易。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) 單一電腦故障導致全網癱瘓是<strong>環狀拓樸</strong>的缺點。</li><li class=\"sub-item\">(B) 若<strong>中央設備</strong>故障，所有電腦皆無法上網（星狀最大缺點）。</li><li class=\"sub-item\">(C) 星狀需較多線材，費用比匯流排高。</li></ul>"}, {"id": 28, "chapter": "CH4", "source": "CH4 p.73–75（IPv6 ISP 配發與子網路數計算）", "questionHtml": "若某小型辦公室向 ISP 申請 IPv6 網路，ISP 配發了一組 <strong><code>/56</code></strong> 的網段，已知 IPv6 的子網路遮罩固定為 <code>/64</code>，請問該辦公室的網管人員最多可將其切割成幾個 <code>/64</code> 子網路？", "options": [{"key": "A", "html": "8 個"}, {"key": "B", "html": "64 個"}, {"key": "C", "html": "256 個"}, {"key": "D", "html": "65,536 個"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">IPv6 子網路遮罩固定為 <code>/64</code>。</li><li class=\"sub-item\">ISP 配發 <code>/56</code> → 可用於 Subnet ID 的位元數 = <span class=\"math\">64 - 56 = 8 bits</span>。</li><li class=\"sub-item\">可切出的 <code>/64</code> 子網路數 = <span class=\"math\">2<sup>8</sup> = 256</span> 個（十六進位 <code>00</code> ~ <code>FF</code>）。</li><li><strong>延伸註解</strong>：家用通常配 <code>/64</code>（1 個）；中大型辦公室配 <code>/48</code> → <span class=\"math\">2<sup>64-48</sup> = 2<sup>16</sup> = 65,536</span> 個 <code>/64</code> 子網路。</li></ul>"}, {"id": 29, "chapter": "CH3", "source": "CH3 p.66–67（VDSL1、VDSL2 與 FTTx）", "questionHtml": "關於 <strong>VDSL1</strong> 與 <strong>VDSL2</strong> 寬頻數據機的敘述，下列何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "VDSL 又稱光纖網路，用戶端利用銅質雙絞電話線作為媒介"}, {"key": "B", "html": "VDSL1 最大的致命傷是距離愈遠速度愈慢，有效傳輸距離約只能到 600 公尺"}, {"key": "C", "html": "VDSL2 結合 FTTx，在短距離（350 公尺內）上下傳最高皆可達 100Mbps"}, {"key": "D", "html": "FTTB 是指光纖直接拉到每戶家庭內，FTTH 則是指光纖僅拉到路邊交換箱"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：選項 (D) 寫反了！正確定義為：</li><li class=\"sub-item\"><strong>FTTH（Home）</strong>：光纖到家。</li><li class=\"sub-item\"><strong>FTTB（Building）</strong>：光纖到大樓機房。</li><li class=\"sub-item\"><strong>FTTC（Curb）</strong>：光纖到路邊交換箱。</li></ul>"}, {"id": 30, "chapter": "CH4", "source": "CH4 p.58–62（NAT vs DHCP）", "questionHtml": "關於 <strong>NAT（網路位址轉換）</strong> 與 <strong>DHCP（動態主機設定協定）</strong> 的區別，下列敘述何者<strong>正確</strong>？", "options": [{"key": "A", "html": "NAT 負責動態分配區網電腦的私有 IP；DHCP 負責將私有 IP 轉為公有 IP"}, {"key": "B", "html": "NAT 讓多台使用內部私有 IP 的電腦共用合法公有 IP 對外上網；DHCP 負責自動分配區網內電腦的 IP 等網路設定"}, {"key": "C", "html": "使用 IPv6 後因為位址數量大增，因此仍必須強制開啟 NAT 才能上網"}, {"key": "D", "html": "NAT 與 DHCP 無法同時整合在一般家用路由器中運作"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>NAT</strong> 透過轉址表讓多台內部私有 IP 共用合法公有 IP 連外；<strong>DHCP</strong> 自動動態分配區網電腦的 IP、遮罩、預設閘道與 DNS。</li><li><strong>選項註解</strong>：(A) 兩者功能寫反；(C) IPv6 位址充足，<strong>不需</strong>使用 NAT；(D) 一般家用路由器通常將 NAT 與 DHCP 做在一起。</li></ul>"}, {"id": 31, "chapter": "CH3", "source": "CH3 p.5（表 3-1 常見功能型伺服器）", "questionHtml": "下列關於主從式網路（Client-Server）中「功能型伺服器」的對應，何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "FTP Server：提供超大檔案的上傳及下載服務"}, {"key": "B", "html": "DNS Server：提供網域名稱轉址服務"}, {"key": "C", "html": "Print Server：提供列印工作管理服務"}, {"key": "D", "html": "Mail Server：提供存取公司所有共用資料庫與網頁內容的服務"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>Mail Server（郵件伺服器）</strong>專門提供「寄信與收信服務」；存放重要資料是 <strong>Database Server</strong>，存放網頁內容是 <strong>Web Server</strong>。</li></ul>"}, {"id": 32, "chapter": "CH4", "source": "CH4 p.25（CIDR 計算範例）", "questionHtml": "假設某機構需要約 <strong>500 個</strong> IP 位址，採用 CIDR（無類別網域間路由）方式分配時，最適合申請的前綴長度（Prefix Length）為何？", "options": [{"key": "A", "html": "<code>/22</code>"}, {"key": "B", "html": "<code>/23</code>"}, {"key": "C", "html": "<code>/24</code>"}, {"key": "D", "html": "<code>/25</code>"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">需要約 500 個 IP → 找大於等於 500 的最小 2 的次方：<span class=\"math\">2<sup>8</sup> = 256</span>（不夠），<span class=\"math\">2<sup>9</sup> = 512</span>（足夠，可用 510 個）。</li><li class=\"sub-item\">Host ID 需占 <strong>9 bits</strong> → Prefix Length = <span class=\"math\">32 - 9 = 23</span>（即 <strong><code>/23</code></strong>）。</li></ul>"}, {"id": 33, "chapter": "CH3", "source": "CH3 p.33–35（3-2 網狀拓樸）", "questionHtml": "在「網狀拓樸（Mesh Topology）」中，下列哪一項屬於其主要<strong>缺點</strong>？", "options": [{"key": "A", "html": "單一線路故障時即造成全網斷線，毫無備援能力"}, {"key": "B", "html": "必須完全依賴單一中央集線器廣播資料"}, {"key": "C", "html": "線材需求多、花費成本高，且線路複雜導致故障時不容易偵錯"}, {"key": "D", "html": "安全性極低，完全不適合近距離可靠傳輸"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：網狀拓樸（Mesh）因每台須連至附近各台電腦（全連為 Fully Connected），缺點是<strong>架設困難、線材多成本高、線路多故障時不容易偵錯</strong>；優點則是備援性高、安全性高、效率高。</li></ul>"}, {"id": 34, "chapter": "CH4", "source": "CH4 p.40–44（表 4-4 ~ 4-8 DNS 資源記錄）", "questionHtml": "關於 DNS 資源記錄（Resource Record）的類型與用途，若要將一個網域名稱對應到伺服器的 <strong>IPv6 位址</strong>，以及幫伺服器設定一個<strong>別名</strong>，應分別使用哪兩種記錄類型？", "options": [{"key": "A", "html": "<code>A</code> 與 <code>NS</code>"}, {"key": "B", "html": "<code>AAAA</code> 與 <code>CNAME</code>"}, {"key": "C", "html": "<code>MX</code> 與 <code>CNAME</code>"}, {"key": "D", "html": "<code>AAAA</code> 與 <code>MX</code>"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<code>AAAA</code> 對應 <strong>IPv6 位址</strong>（<code>A</code> 對應 IPv4 位址）；<code>CNAME</code>（Canonical Name）用來幫伺服器取<strong>別名</strong>。</li><li><strong>速記註解</strong>：<code>A</code> = IPv4（32 bit），<code>AAAA</code> = 4 個 A = 128 bit（IPv6）！</li></ul>"}, {"id": 35, "chapter": "CH3", "source": "CH3 p.101（無線通訊媒介：雷射）", "questionHtml": "下列關於「雷射（Laser）」作為無線通訊媒介的敘述，何者<strong>正確</strong>？", "options": [{"key": "A", "html": "波長涵蓋 850nm、1310nm 與 1580nm，傳輸速率可達 100Mbps 至 1Gbps"}, {"key": "B", "html": "雷射無線網路可以隨意繞過建築物進行多點反射式連接"}, {"key": "C", "html": "雷射屬於極低頻率電磁波，傳輸距離可跨越 36,000 公里"}, {"key": "D", "html": "雷射與紅外線皆無法穿透室內空氣，只能在真空中使用"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：雷射涵蓋短波長 <code>850nm</code>、中波長 <code>1310nm</code>、長波長 <code>1580nm</code>（<code>1.9THz ~ 350THz</code>），速率 <strong>100Mbps ~ 1Gbps</strong>，距離 <strong>20m ~ 5000m</strong>。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(B) 錯：雷射無線網路連接模式<strong>只能用直接式連接</strong>。</li><li class=\"sub-item\">(C) 錯：雷射與紅外線屬於<strong>較高頻率</strong>電磁波，36,000km 是地球同步衛星。</li></ul>"}, {"id": 36, "chapter": "CH4", "source": "CH4 p.95–97（IPv4/IPv6 共存移轉技術）", "questionHtml": "在 IPv4 轉移至 IPv6 的三種共存移轉技術中，哪一種技術是將原本只支援 IPv4 的網路設備強化為<strong>同時支援 IPv4 與 IPv6 兩套協定</strong>，且為<strong>目前最常使用</strong>的長期演進方案？", "options": [{"key": "A", "html": "穿隧技術（Tunneling）"}, {"key": "B", "html": "協定轉譯技術（Translation）"}, {"key": "C", "html": "雙協定堆疊（Dual Stack）"}, {"key": "D", "html": "分頻多工技術（FDM）"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>雙協定堆疊（Dual Stack）</strong>讓設備同時實作 IPv4 與 IPv6 兩套協定，是<strong>目前最常使用</strong>且適合長期演變的技術。</li><li><strong>選項註解</strong>：(A) Tunneling 是封裝穿越 IPv4 連接兩端 IPv6；(B) Translation 是純 IPv6 ↔ 純 IPv4 轉譯；(D) FDM 是 ADSL 語音與資料分離技術。</li></ul>"}, {"id": 37, "chapter": "CH3", "source": "CH3 p.76, p.80（圖 3-20 集線器 vs 圖 3-22 交換器）", "questionHtml": "若有 4 台電腦同時連接到一台外部頻寬為 <strong>8Mbps</strong> 的「傳統集線器（Hub）」，且 4 台電腦同時進行大量傳輸時，平均每台電腦分攤到的頻寬約為何？若改接「交換器（Switch）」又如何？", "options": [{"key": "A", "html": "Hub 每台約 2Mbps（共享頻寬）；Switch 每埠獨立 8Mbps"}, {"key": "B", "html": "Hub 每台獨立 8Mbps；Switch 每台約 2Mbps"}, {"key": "C", "html": "Hub 與 Switch 皆為每台平均 2Mbps"}, {"key": "D", "html": "Hub 與 Switch 皆為每台獨立 8Mbps"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：集線器（Hub）為<strong>共享頻寬</strong>，8Mbps 給 4 台平分每台僅約 <strong>2Mbps</strong>；交換器（Switch）每個連接埠皆享有<strong>獨立固定頻寬</strong>，故每埠皆為 <strong>8Mbps</strong>。</li></ul>"}, {"id": 38, "chapter": "CH4", "source": "CH4 p.77–78（表 4-16 IPv6 與 IPv4 比較）", "questionHtml": "關於 IPv6 與 IPv4 的比較（表 4-16），IPv6 的總位址數量（<span class=\"math\">2<sup>128</sup></span>）是 IPv4 總位址數量（<span class=\"math\">2<sup>32</sup></span>）的幾倍？", "options": [{"key": "A", "html": "<span class=\"math\">4</span> 倍"}, {"key": "B", "html": "<span class=\"math\">96</span> 倍"}, {"key": "C", "html": "<span class=\"math\">2<sup>96</sup></span> 倍"}, {"key": "D", "html": "<span class=\"math\">2<sup>64</sup></span> 倍"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\"><span class=\"math\">\\frac2<sup>128</sup>2<sup>32</sup> = 2<sup>128 - 32</sup> = 2<sup>96</sup></span> 倍（位元數多 96 位元，數量多 <span class=\"math\">2<sup>96</sup></span> 倍！）。</li><li><strong>考點註解</strong>：小心不要誤選 (A) 4 倍（128/32 只是位元長度比，不是位址數量比！）或 (B) 96 倍。</li></ul>"}, {"id": 39, "chapter": "CH3", "source": "CH3 p.98（無線通訊媒介：微波）", "questionHtml": "關於「地面微波（Microwave）」通訊的敘述，下列何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "波長約為 0.1cm ～ 30cm（頻率約 3GHz ～ 30GHz）"}, {"key": "B", "html": "屬於直線波不能彎曲，採點對點視距傳輸（LOS, Line of Sight）"}, {"key": "C", "html": "約每 30 ～ 40 公里需要設立一個中繼站"}, {"key": "D", "html": "完全不受雷雨天氣或鄰近頻道串音（crosstalk）的干擾"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：地面微波<strong>易受雷雨</strong>或鄰近頻道<strong>串音（crosstalk）</strong>干擾，故 (D) 說「完全不受干擾」為錯誤敘述。</li></ul>"}, {"id": 40, "chapter": "CH4", "source": "CH4 p.23–24（Class C 切 4 子網路計算）", "questionHtml": "延續第 20 題，將 <code>192.168.11.0/24</code> 切成 4 個子網路（遮罩 <code>255.255.255.192</code>）後，請問<strong>第 2 個子網路區段</strong>的「網路號碼」、「可用主機 IP 範圍」與「廣播位址」分別為何？", "options": [{"key": "A", "html": "網路 <code>.0</code>；可用 <code>.1 ~ .62</code>；廣播 <code>.63</code>"}, {"key": "B", "html": "網路 <code>.64</code>；可用 <code>.65 ~ .126</code>；廣播 <code>.127</code>"}, {"key": "C", "html": "網路 <code>.64</code>；可用 <code>.64 ~ .127</code>；廣播 <code>.128</code>"}, {"key": "D", "html": "網路 <code>.128</code>；可用 <code>.129 ~ .190</code>；廣播 <code>.191</code>"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：每個區段大小為 <span class=\"math\">2<sup>6</sup> = 64</span> 個位址：</li><li class=\"sub-item\">區段 1：<code>.0</code>（網路）｜<code>.1 ~ .62</code>（可用）｜<code>.63</code>（廣播）</li><li class=\"sub-item\"><strong>區段 2</strong>：<strong><code>.64</code>（網路）｜<code>.65 ~ .126</code>（可用）｜<code>.127</code>（廣播）</strong></li><li class=\"sub-item\">區段 3：<code>.128</code>（網路）｜<code>.129 ~ .190</code>（可用）｜<code>.191</code>（廣播）</li><li class=\"sub-item\">區段 4：<code>.192</code>（網路）｜<code>.193 ~ .254</code>（可用）｜<code>.255</code>（廣播）</li></ul>"}, {"id": 41, "chapter": "CH3", "source": "CH3 p.64–65（Cable 數據機）", "questionHtml": "下列關於 <strong>Cable Modem（纜線數據機）</strong> 的敘述，何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "利用第四台有線電視的纜線作為傳輸媒介"}, {"key": "B", "html": "下載最高可達 120Mbps、上傳最高可達 10Mbps"}, {"key": "C", "html": "最大缺點是「共享頻寬」，在熱門時段上網速度容易明顯下降"}, {"key": "D", "html": "由於 IP 位址固定由用戶自行指定，因此非常適合架設商業網站伺服器"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：Cable Modem 的 IP 位址是<strong>由 ISP 指定</strong>的，因此<strong>比較不適合</strong>想要架設伺服器的使用者！故 (D) 錯誤。</li></ul>"}, {"id": 42, "chapter": "CH4", "source": "CH4 p.4（4-1 IP 位址類比）", "questionHtml": "在寄掛號信的類比中，若將電腦網路的位址對應到寄件人與收件人的資訊，課本將「IP 位址」與「MAC 位址」分別比喻為什麼？", "options": [{"key": "A", "html": "IP 位址類似姓名及電話；MAC 位址類似地址"}, {"key": "B", "html": "IP 位址類似郵票面額；MAC 位址類似掛號編號"}, {"key": "C", "html": "IP 位址類似地址；MAC 位址類似姓名及電話"}, {"key": "D", "html": "兩者皆等同於郵遞區號，沒有差別"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：課本明確比喻：寄掛號信時，<strong>IP 位址</strong>像寄件人與收件人的「<strong>姓名及電話</strong>」，而 <strong>MAC 位址（網路卡實體位址）</strong>類似寄件人與收件人的「<strong>地址</strong>」。</li></ul>"}, {"id": 43, "chapter": "CH3", "source": "CH3 p.69–70（3-3.2 中繼器）", "questionHtml": "關於「中繼器（Repeater）」的功能與運作層級，下列敘述何者<strong>正確</strong>？", "options": [{"key": "A", "html": "運作於 Layer 3 網路層，負責依據 IP 位址選擇最佳路徑"}, {"key": "B", "html": "運作於 Layer 2 資料連結層，負責過濾不同網段的 MAC 訊框"}, {"key": "C", "html": "運作於 Layer 1 實體層，將衰減的訊號加以放大與重新整理，延長傳輸距離"}, {"key": "D", "html": "運作於 Layer 7 應用層，負責加密電子郵件內容"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>中繼器（Repeater）</strong>運作於 <strong>Layer 1 實體層</strong>，主要工作是將傳輸過程中衰減的訊號加以放大與重新整理，以延長傳輸距離。</li></ul>"}, {"id": 44, "chapter": "CH4", "source": "CH4 p.7–16（IPv4 等級範圍判別）", "questionHtml": "在 IPv4 位址分類中，下列哪一個位址屬於 <strong>Class C</strong>？", "options": [{"key": "A", "html": "<code>126.10.20.30</code>"}, {"key": "B", "html": "<code>168.95.1.1</code>"}, {"key": "C", "html": "<code>203.71.15.2</code>"}, {"key": "D", "html": "<code>225.0.0.1</code>"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：Class C 第 1 組十進位數字範圍為 <strong><code>192 ~ 223</code></strong>，<code>203.71.15.2</code> 符合。</li><li><strong>選項註解</strong>：</li><li class=\"sub-item\">(A) <code>126</code> ∈ <code>0~127</code> → <strong>Class A</strong>。</li><li class=\"sub-item\">(B) <code>168</code> ∈ <code>128~191</code> → <strong>Class B</strong>。</li><li class=\"sub-item\">(D) <code>225</code> ∈ <code>224~239</code> → <strong>Class D</strong>。</li></ul>"}, {"id": 45, "chapter": "CH3", "source": "CH3 p.13–14（3-1.2 P2P 下載模式）", "questionHtml": "為什麼透過 BitTorrent（BT）或 Foxy 等 P2P 軟體下載熱門檔案時，速度往往比傳統單一主從式伺服器快上許多？", "options": [{"key": "A", "html": "因為 P2P 軟體會自動將用戶的 ADSL 升級為光纖線路"}, {"key": "B", "html": "因為檔案被分割成許多小段，可同時向多個「種子」不依序下載，且已下載的區塊會立刻分享出去，充分發揮頻寬"}, {"key": "C", "html": "因為所有 P2P 檔案都存放在單一超級資料庫伺服器中集中管理"}, {"key": "D", "html": "因為 P2P 傳輸完全不使用 TCP/IP 協定"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：P2P 下載快的原因是將檔案分割成許多小段，向多個擁有檔案的「<strong>種子</strong>」同時、<strong>不需依序</strong>下載，且已下載的小段立刻分享給他人，充分發揮整體頻寬（但若種子太少或沒有則會很慢甚至失敗）。</li></ul>"}, {"id": 46, "chapter": "CH4", "source": "CH4 p.70–75（IPv6 Global Unicast 位址結構）", "questionHtml": "在 IPv6 的 Global Unicast（全域單點廣播）位址結構中，固定 64 位元的 <code>Network ID</code> 是由哪兩個部分組成的？", "options": [{"key": "A", "html": "Routing Prefix（網路位址範圍）與 Subnet ID（子網路範圍）"}, {"key": "B", "html": "Subnet ID 與 Interface ID（主機位址）"}, {"key": "C", "html": "MAC Address 與 Port Number"}, {"key": "D", "html": "Class ID 與 Broadcast ID"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：IPv6 Global Unicast 共 128 位元，前 64 位元為 <code>Network ID</code>，由 <strong>Routing Prefix（ISP 配發）＋ Subnet ID（網管自行分配）</strong>組成；後 64 位元則為 <code>Interface ID / Host ID</code>。</li></ul>"}, {"id": 47, "chapter": "CH3", "source": "CH3 p.47–48（3-2 樹狀拓樸）", "questionHtml": "關於「樹狀拓樸（Tree Topology）」的敘述，下列何者<strong>正確</strong>？", "options": [{"key": "A", "html": "屬於環狀拓樸的變形，任何兩部電腦之間至少有兩條備援路徑"}, {"key": "B", "html": "屬於星狀拓樸的變形，可改善單一中央主機故障導致全網癱瘓的缺點，且任兩部電腦間只有一條傳輸路徑"}, {"key": "C", "html": "不需要使用任何交換器或集線器即可直接以同軸纜線串接"}, {"key": "D", "html": "傳輸效率完全不受各層節點效能的限制"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：樹狀拓樸是<strong>星狀架構的變形</strong>，以多部主機/交換器為節點，可改善單一中央設備故障導致全網癱瘓的缺點，但效率受限於各節點效能，且<strong>任何兩部電腦間只有一條傳輸路徑</strong>。</li></ul>"}, {"id": 48, "chapter": "CH4", "source": "CH4 p.29–31（4-2.3 預設閘道）", "questionHtml": "當電腦欲與「不同區段（外部網路）」的主機連線時，必須在電腦的網路設定中指定鄰近路由器的 IP 位址以協助轉送封包，這個設定欄位稱為什麼？", "options": [{"key": "A", "html": "子網路遮罩（Subnet Mask）"}, {"key": "B", "html": "預設閘道（Default Gateway）"}, {"key": "C", "html": "網路識別碼（Net ID）"}, {"key": "D", "html": "主機識別碼（Host ID）"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：電腦與不同區段的外部網路連線時，必須透過路由器幫忙轉送，在電腦網路卡中設定的「鄰近路由器 IP 位址」即稱為<strong>預設閘道（Default Gateway）</strong>。</li></ul>"}, {"id": 49, "chapter": "CH3", "source": "CH3 p.59–62（ADSL 數據機）", "questionHtml": "關於 <strong>ADSL（非對稱式數位用戶線路）</strong> 的敘述，下列何者<strong>錯誤</strong>？", "options": [{"key": "A", "html": "俗稱「小烏龜」，其正式縮寫名稱為 <code>ATU-R</code>"}, {"key": "B", "html": "透過「分頻多工」技術讓語音與資料在同一條電話線上獨立傳輸、互不干擾"}, {"key": "C", "html": "下載最高速率可達 8Mbps，上傳最高速率可達 1Mbps"}, {"key": "D", "html": "因為是對稱式傳輸，所以上傳速度與下載速度完全相同"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：ADSL 全名是 <strong>Asymmetric</strong> DSL（<strong>非對稱式</strong>數位用戶線路），下載（最高 8Mbps）遠快於上傳（最高 1Mbps），並非對稱式！故 (D) 錯誤。</li></ul>"}, {"id": 50, "chapter": "CH4", "source": "CH4 p.95, p.100（協定轉譯技術）", "questionHtml": "若有一台「純 IPv6」設備需要直接與另一台「純 IPv4」設備進行跨協定通訊，應使用下列哪一種 IPv4/IPv6 共存移轉技術？", "options": [{"key": "A", "html": "雙協定堆疊（Dual Stack）"}, {"key": "B", "html": "隧道／穿隧技術（Tunneling）"}, {"key": "C", "html": "轉換／協定轉譯技術（Translation）"}, {"key": "D", "html": "虛擬區域網路（VLAN）"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>轉換／協定轉譯技術（Translation）</strong>透過轉譯器進行封包格式轉換與位址對應，專用來解決「<strong>純 IPv6 設備與純 IPv4 設備直接互通</strong>」的問題。</li><li><strong>選項註解</strong>：(B) Tunneling 是讓「兩端都是 IPv6」穿越中間的 IPv4 網路。</li></ul>"}, {"id": 51, "chapter": "CH3", "source": "CH3 p.79, p.87（L3 Switch 與 Router）", "questionHtml": "關於「路由器（Router）」與「第 3 層交換器（L3 Switch）」的敘述，下列何者<strong>正確</strong>？", "options": [{"key": "A", "html": "路由器運作於 Layer 3 網路層，又稱路徑選擇器，依目的 IP 位址選擇最佳路徑"}, {"key": "B", "html": "路由器只能連結相同拓樸的區域網路，不能連結不同拓樸的網路"}, {"key": "C", "html": "L3 Switch 僅支援 Layer 1 訊號放大，不具備路由功能"}, {"key": "D", "html": "路由器是依據訊框內的 MAC 位址來決定跨網段路由"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>路由器（Router）</strong>又稱路徑選擇器，運作於 <strong>Layer 3 網路層</strong>，依目的 <strong>IP 位址</strong>選擇最佳路徑，且不限於相同拓樸的網路。</li><li><strong>選項註解</strong>：(C) 錯：L3 Switch 加入硬體路由功能，稱交換路由器；(D) 錯：看 MAC 是 L2 Switch 與 Bridge。</li></ul>"}, {"id": 52, "chapter": "CH4", "source": "CH4 p.36（網域名稱四大部分）", "questionHtml": "檢視網址 <code>maps.google.com.tw</code>，依照網域名稱「由左至右」的四個組成部分，依序對應為何？", "options": [{"key": "A", "html": "地區名稱 → 機構類別 → 機構名稱 → 主機名稱"}, {"key": "B", "html": "主機名稱 → 機構名稱 → 機構類別 → 地區名稱"}, {"key": "C", "html": "機構名稱 → 主機名稱 → 地區名稱 → 機構類別"}, {"key": "D", "html": "主機名稱 → 機構類別 → 機構名稱 → 地區名稱"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：網域名稱由左至右依序為：<strong>主機名稱</strong>（<code>maps</code>）→ <strong>機構名稱</strong>（<code>google</code>）→ <strong>機構類別</strong>（<code>com</code>）→ <strong>地區名稱</strong>（<code>tw</code>）。</li></ul>"}, {"id": 53, "chapter": "CH3", "source": "CH3 p.52–56（窄頻數據機與 V.92 標準）", "questionHtml": "關於傳統窄頻撥接數據機的 <strong>V.92 標準</strong>，下列哪一項敘述<strong>正確</strong>？", "options": [{"key": "A", "html": "使用 V.44 壓縮技術，將上傳傳輸速率由 31.2kbps 提升至 48kbps"}, {"key": "B", "html": "採用 RJ-45 網路接頭，最高下載速率達 100Mbps"}, {"key": "C", "html": "Quick Connect 功能會讓每次撥號連線時間延長至 60 秒以上"}, {"key": "D", "html": "不支援任何傳真或語音附加功能"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：V.92 標準採用 <strong>V.44 壓縮技術</strong>，將上傳速度由 31.2kbps 提升至 <strong>48kbps</strong>。</li><li><strong>選項註解</strong>：(B) 窄頻數據機接頭為 <strong>RJ-11</strong>、最高 56kbps；(C) Quick Connect 是將時間<strong>縮短</strong>至 8～10 秒；(D) 窄頻數據機可附加 Fax / Voice 功能。</li></ul>"}, {"id": 54, "chapter": "CH4", "source": "CH4 p.70–72, p.95（IPv6 標頭與五大優點）", "questionHtml": "關於 IPv6 提供的安全與效能特性，下列何者<strong>不是</strong>課本列舉的 IPv6 五大優點之一？", "options": [{"key": "A", "html": "絕對夠用的 IP 位址，不需再依賴 NAT"}, {"key": "B", "html": "內建 IPSec 加密機制與身分驗證"}, {"key": "C", "html": "具有「隨插即用」自動配置 IP 位址功能、強大行動性與 QoS 支援"}, {"key": "D", "html": "強制使用動態可變長度標頭，讓每一台路由器都能自由修改標頭大小"}], "answer": "D", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：IPv6 是將標頭簡化修正為<strong>固定長度</strong>（並非動態可變長度），藉此提高路由器處理效率與傳輸速度！故 (D) 錯誤。</li></ul>"}, {"id": 55, "chapter": "CH3", "source": "CH3 p.82–83（圖 3-23 橋接器運作方式）", "questionHtml": "當某個區網中電腦數量過多、流量壅塞時，架設「橋接器（Bridge）」將網路分割成網段 A 與網段 B。當網段 A 的電腦 A1 傳送訊框給同在網段 A 的電腦 A6 時，橋接器會如何處置？", "options": [{"key": "A", "html": "放行該訊框進入網段 B 並廣播給所有電腦"}, {"key": "B", "html": "擋住該訊框，不讓它跑到網段 B，以降低網路流量"}, {"key": "C", "html": "將該訊框轉換為 IPX 協定後送往網際網路"}, {"key": "D", "html": "刪除兩台電腦的 IP 位址並要求重新透過 DHCP 申請"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：橋接器（Bridge）具訊框過濾功能：若目的 MAC 位址與來源屬於<strong>同一個網段（網段 A）</strong>，橋接器會<strong>擋住訊框不讓它跑到網段 B</strong>，有效降低網路流量；只有屬於不同網段才會放行。</li></ul>"}, {"id": 56, "chapter": "CH4", "source": "CH4 p.25（CIDR 區塊切割範例）", "questionHtml": "已知某 ISP 擁有 CIDR 位址區塊 <code>200.23.16.0/20</code>，若要平均分配給 <strong>8 個機構</strong>使用，每個機構分到的前綴長度應為何？", "options": [{"key": "A", "html": "<code>/21</code>"}, {"key": "B", "html": "<code>/22</code>"}, {"key": "C", "html": "<code>/23</code>"}, {"key": "D", "html": "<code>/24</code>"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\">需平均分給 <strong>8 個機構</strong> → <span class=\"math\">2<sup>3</sup> = 8</span> → 需向後借 <strong>3 bits</strong>。</li><li class=\"sub-item\">新前綴長度 = <span class=\"math\">20 + 3 = /23</span>（即 <code>200.23.16.0/23</code> ～ <code>200.23.30.0/23</code>）。</li></ul>"}, {"id": 57, "chapter": "CH3", "source": "CH3 p.6, p.20（主從式 vs P2P 優缺點）", "questionHtml": "下列關於「主從式網路（Client-Server）」與「對等式網路（P2P）」優缺點的比較，何者<strong>正確</strong>？", "options": [{"key": "A", "html": "主從式網路不需專業人員管理，軟硬體建置成本最低"}, {"key": "B", "html": "對等式網路每台電腦權限平等，集中控管與安全性遠高於主從式網路"}, {"key": "C", "html": "主從式網路能集中管理重要資料與資源、安全性高，但當客戶端過多時伺服器易無法負荷造成塞車"}, {"key": "D", "html": "對等式網路必須架設高階專用伺服器，否則完全無法分享檔案"}], "answer": "C", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：主從式網路（Client-Server）優點為集中管理、安全性高、效率高；缺點是需專業人員管理、軟硬體成本高，且客戶端過多時伺服器易無法負荷造成塞車。</li><li><strong>選項註解</strong>：(A)(B)(D) 皆將兩者優缺點顛倒。</li></ul>"}, {"id": 58, "chapter": "CH4", "source": "CH4 p.54（IPv4 轉 IPv6 課本例題二）", "questionHtml": "請將 IPv4 位址 <code>168.95.254.8</code> 透過「十六進位轉換法」轉換成 IPv6 格式，下列何者正確？", "options": [{"key": "A", "html": "<code>::ffff:A85F:FE08</code>"}, {"key": "B", "html": "<code>::ffff:A85E:FD08</code>"}, {"key": "C", "html": "<code>::ffff:B85F:FE80</code>"}, {"key": "D", "html": "<code>::ffff:985F:FE08</code>"}], "answer": "A", "explanationHtml": "<ul class=\"exp-list\"><li><strong>計算步驟</strong>：</li><li class=\"sub-item\"><code>168</code> = <span class=\"math\">10 × 16 + 8</span> = <strong><code>A8</code></strong></li><li class=\"sub-item\"><code>95</code> = <span class=\"math\">5 × 16 + 15</span> = <strong><code>5F</code></strong></li><li class=\"sub-item\"><code>254</code> = <span class=\"math\">15 × 16 + 14</span> = <strong><code>FE</code></strong></li><li class=\"sub-item\"><code>8</code> = <span class=\"math\">0 × 16 + 8</span> = <strong><code>08</code></strong></li><li class=\"sub-item\">加上前綴 <code>::ffff:</code> → <strong><code>::ffff:A85F:FE08</code></strong>。</li></ul>"}, {"id": 59, "chapter": "CH4", "source": "CH4 p.32–33（4-3 DNS 運作五步驟）", "questionHtml": "關於 DNS 運作流程的敘述，當使用者在瀏覽器輸入 <code>www.google.com.tw</code> 並按下 Enter 後，電腦會先執行哪一個關鍵步驟？", "options": [{"key": "A", "html": "直接以網址字串透過實體層廣播尋找 Google 伺服器"}, {"key": "B", "html": "將網址送往鄰近的 DNS 伺服器查詢對應的真實 IP 位址，取得 IP 後再連線下載網頁內容"}, {"key": "C", "html": "先向 TWNIC 重新申請一個臨時網域名稱才能開啟網頁"}, {"key": "D", "html": "透過 MAC 位址轉換協定直接連線至美國海軍 <code>.mil</code> 主機"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：輸入網址按下 Enter 後，電腦會先送往<strong>鄰近的 DNS 伺服器</strong>查詢真實 IP 位址，收到 DNS 回傳的 IP 位址後，才正式連線至目標網頁伺服器下載內容並顯示於瀏覽器。</li></ul>"}, {"id": 60, "chapter": "CH4", "source": "CH4 p.95, p.98–99（隧道／穿隧技術 Tunneling）", "questionHtml": "兩端各自為 IPv6 網路的孤島，中間只隔著傳統的 IPv4 網際網路。若要讓這兩端 IPv6 網路能夠互通，藉由將 IPv6 封包「封裝（Encapsulate）」在 IPv4 封包內穿越 IPv4 網路，到對端再「解封裝（Decapsulate）」的技術稱為什麼？", "options": [{"key": "A", "html": "雙協定堆疊（Dual Stack）"}, {"key": "B", "html": "隧道／穿隧技術（Tunneling）"}, {"key": "C", "html": "協定轉譯技術（Translation）"}, {"key": "D", "html": "區域檔案（Zone File）"}], "answer": "B", "explanationHtml": "<ul class=\"exp-list\"><li><strong>解析</strong>：<strong>隧道／穿隧技術（Tunneling）</strong>是在 IPv4 網路中建立一條通道，將 IPv6 封包<strong>封裝（Encapsulate）</strong>於 IPv4 封包中傳遞，抵達對端再<strong>解封裝（Decapsulate）</strong>，用以連結兩端孤島狀的 IPv6 網路。</li></ul>"}];
+    const STUDY_CARDS = [{"tag": "必背數字", "title": "⚡ 考前 5 分鐘速背關鍵數字與名詞", "items": ["<strong>V.92 三大功能</strong>：Quick Connect（<strong>8～10 秒</strong>）、MOH（上網不斷線接電話）、V.44 壓縮上傳 <strong>48kbps</strong>（原 31.2kbps）。", "<strong>數據機速率</strong>：窄頻最高 <strong>56kbps</strong>（RJ-11）；ADSL（<code>ATU-R</code>）<strong>8M / 1M</strong>；Cable <strong>120M / 10M</strong>（共享頻寬、不適合架站）；VDSL1 <strong>53~60M / 2.3~3M</strong>（限 <strong>600m</strong>）；VDSL2 <strong>100M / 100M</strong>（<strong>350m 內</strong>，FTTH 到家 / FTTB 到大樓 / FTTC 到路邊）。", "<strong>下載秒數換算</strong>：<code>1 Byte = 8 bits</code>！例：100MB ÷ (120Mbps ÷ 8) = 100 ÷ 15 = <strong>6.67 秒</strong>。", "<strong>FDDI 雙環</strong>：<strong>ANSI X3T9.5</strong>、主環＋次環反向傳輸、<strong>100Mbps</strong>、範圍 <strong>100km 以上</strong>；FDDI-II 最大差別是有<strong>等時服務</strong>。", "<strong>無線媒介</strong>：微波（3~30GHz、LOS 視距、<strong>30~40km</strong> 中繼、怕雷雨與串音）；衛星（<strong>36,000km</strong> 地球同步、L/C/Ku/<strong>Ka</strong>、怕雨衰）；雷射（850/1310/1580nm、100M~1Gbps、20~5000m、<strong>僅直接式連接</strong>）。", "<strong>IPv4 私有 IP（RFC 1918）</strong>：Class A <code>10.0.0.0~10.255.255.255</code>、Class B <code>172.16.0.0~172.31.255.255</code>、Class C <code>192.168.0.0~192.168.255.255</code>。", "<strong>DHCP（DORA）</strong>：Discover → Offer → Request → Ack；來源 <code>0.0.0.0</code>、目的 <code>255.255.255.255</code>（廣播），用 Port number 區別。", "<strong>DNS 資源記錄（RR）</strong>：<code>A</code>（IPv4）、<code>AAAA</code>（IPv6）、<code>CNAME</code>（別名）、<code>MX</code>（郵件，<strong>數字愈小優先權愈高</strong>）、<code>NS</code>（DNS 主機）；查詢指令 <code>nslookup</code>。", "<strong>IPv6 特色</strong>：128 位元（32 個 16 進位 / 8 組）、比 IPv4 多 <strong>2<sup>96</sup> 倍</strong>、<code>::</code> <strong>限用 1 次</strong>、IPv4 轉 IPv6 用 <code>::ffff:</code>、子網路遮罩固定 <strong>/64</strong>、內建 <strong>IPSec</strong>、固定長度標頭、免 NAT、取消 Broadcast。", "<strong>IPv6 Unicast 三型態</strong>：Global（<code>2001::</code> 等，可上 Internet）＞ Unique-Local（<code>fc00::/7</code>，區網跨子網）＞ Link-Local（<code>fe80::/10</code>，僅同子網）。", "<strong>IPv6 共存移轉三法</strong>：<strong>Dual Stack（雙協定堆疊，最常用）</strong>、<strong>Tunneling（穿隧，IPv6 封裝穿越 IPv4）</strong>、<strong>Translation（轉譯，純 v6 ↔ 純 v4）</strong>。"]}, {"tag": "CH3", "title": "🏢 3-1 主從式 vs P2P 與伺服器", "items": ["<strong>表 3-1 伺服器</strong>：File（共用檔案）、Database（重要資料）、Web（網頁）、Mail（收發信）、DNS（網域轉址）、Print（列印管理）、FTP（<strong>超大檔案</strong>上下傳）。", "<strong>主從式優缺點</strong>：優＝集中管理、安全性高、效率高；缺＝需專人管理、成本高、客戶端過多易塞車。", "<strong>P2P（Foxy/BT/eMule）</strong>：權限平等、將檔分割小段向多<strong>種子</strong>不依序下載且即時分享。Foxy 安全三要點：取消開機啟動、設乾淨空白分享夾、從工具列<strong>綠燈右鍵選「結束」</strong>（按 X 仍在背景分享）。"]}, {"tag": "CH3", "title": "🕸️ 3-2 七大網路拓樸比較", "items": ["<strong>匯流排（Bus）</strong>：同軸纜線、廣播、兩端加<strong>終端電阻器</strong>防訊號反彈；缺＝易碰撞、共用線路壞全掛、速度慢。", "<strong>星狀（Star）</strong>：中央設備（Hub/Switch）＋雙絞線；優＝單機壞不影響全網、易擴充偵錯；缺＝<strong>中央設備壞全掛</strong>、線材貴。", "<strong>環狀（Ring）</strong>：單向、<strong>Token 記號</strong>控制故<strong>不碰撞</strong>；缺＝<strong>任一節點壞全掛</strong>、封閉不易擴充。", "<strong>網狀（Mesh）</strong>：任兩台間 ≥2 條路徑、全連稱 <strong>Fully Connected</strong>；優＝高備援高安全；缺＝架設難、線材貴、<strong>不易偵錯</strong>。", "<strong>雙環狀（Dual-ring / FDDI）</strong>：主環＋次環反向傳輸，故障繞接次環，高容錯。", "<strong>樹狀（Tree）</strong>：星狀變形，改善單一中央故障，<strong>任兩台間僅 1 條路徑</strong>。", "<strong>混合式（Hybrid）</strong>：實務上用來<strong>連結不同時期建置的不同網路架構設備</strong>。"]}, {"tag": "CH3", "title": "🔌 3-3 六大網路設備 OSI 層級對照", "items": ["<strong>Repeater（中繼器）</strong>：<strong>Layer 1</strong>，放大整理衰減訊號、延長距離。", "<strong>Hub（集線器）</strong>：<strong>Layer 1</strong>，RJ-45 雙絞線、<strong>半雙工</strong>、<strong>廣播</strong>、<strong>共享頻寬</strong>（8M 4 台平分各 2M）、易被竊取。", "<strong>L2 Switch（交換器）</strong>：<strong>Layer 1 + 2</strong>，看 <strong>MAC 位址</strong>、<strong>全雙工</strong>、<strong>各埠獨立固定頻寬</strong>、支援 <strong>VLAN</strong>。<em>（L3 Switch 稱交換路由器，具硬體路由）</em>。", "<strong>Bridge（橋接器）</strong>：<strong>Layer 1 + 2</strong>，連<strong>同協定</strong>（可不同拓樸）區網，看 <strong>MAC</strong>；具<strong>訊框過濾</strong>（同網段擋、不同網段放）、<strong>位址學習</strong>、<strong>分割網路</strong>。", "<strong>Router（路由器）</strong>：<strong>Layer 3</strong>，又稱路徑選擇器，看 <strong>IP 位址</strong>執行路由（routing）選最佳路徑。", "<strong>Gateway（閘道器）</strong>：<strong>Layer 1 ～ 7</strong>（七層設備），連<strong>不同通訊協定</strong>（如 IPX ↔ TCP）並做協定轉換。"]}, {"tag": "CH4", "title": "🌐 4-1 & 4-2 IPv4 等級、子網路切割與 CIDR", "items": ["<strong>寄信類比</strong>：IP 位址＝姓名及電話；MAC 位址＝地址。", "<strong>Class A</strong>：開頭 <code>0</code>、<code>0~127</code>（0/127 保留）、遮罩 <code>255.0.0.0</code>、2<sup>24</sup> 主機（國家）。", "<strong>Class B</strong>：開頭 <code>10</code>、<code>128~191</code>、遮罩 <code>255.255.0.0</code>、2<sup>16</sup> 主機（ISP/跨國大企業）。", "<strong>Class C</strong>：開頭 <code>110</code>、<code>192~223</code>、遮罩 <code>255.255.255.0</code>、2<sup>8</sup> 主機（一般企業）。", "<strong>Class D</strong>：開頭 <code>1110</code>、<code>224~239</code>，<strong>多點廣播</strong>（只能當目的，不可當來源）。", "<strong>Class E</strong>：開頭 <code>1111</code>、<code>240~255</code>，<strong>保留給實驗用</strong>。", "<strong>子網路計算</strong>：可用 IP = <strong>2<sup>h</sup> - 2</strong>（扣網路號碼全 0 與廣播位址全 1）。Class C 切 4 子網借 2 bits → <code>255.255.255.192</code>（/26），每段 62 可用（.1~.62 / .65~.126 / .129~.190 / .193~.254）。", "<strong>CIDR 計算</strong>：500 台主機 → 2<sup>9</sup>=512 → /23；<code>/20</code> 分給 8 機構借 3 bits → 各 <code>/23</code>。", "<strong>預設閘道</strong>：連外部網路時電腦設定的鄰近路由器 IP。NAT（私有轉公有共用上網）≠ DHCP（自動發配 IP）。"]}, {"tag": "CH4", "title": "🏷️ 4-3 & 4-4 DNS 與 IPv6 必考計算", "items": ["<strong>網域管理</strong>：台灣 <code>.tw</code> 由 <strong>TWNIC</strong> 管理；國際（.com/.net/.org）由 <strong>InterNIC</strong> 管理。", "<strong>網址 4 部分（左→右）</strong>：<code>主機名稱.機構名稱.機構類別.地區名稱</code>（.com 商 / .edu 教 / .gov 政 / .org 非營利 / .net ISP / .mil 美軍）。", "<strong>IPv4 轉 IPv6</strong>：前 5 組補 0 + <code>ffff</code> + IPv4。例：<code>192.168.11.22</code> → <code>::ffff:C0A8:0B16</code>；<code>168.95.254.8</code> → <code>::ffff:A85F:FE08</code>。", "<strong>IPv6 傳播</strong>：Unicast（單機）、Multicast（群組）、Anycast（群組中距離最近、成本最低單機）。無 Broadcast！", "<strong>ISP 配發切割</strong>：家用 <code>/64</code>；小辦公室 <code>/56</code> → 2<sup>64-56</sup> = <strong>256 個</strong> /64；中大辦公室 <code>/48</code> → 2<sup>64-48</sup> = <strong>65,536 個</strong> /64。"]}, {"tag": "不考提醒", "title": "🚫 已排除之「補充（不考）」頁碼", "items": ["<strong>CH3 p.41–46</strong>：FDDI / FDDI-II 等時傳輸細節（125μs、64Kbps、2.048Mbps）。", "<strong>CH3 p.84–86</strong>：交換器三種轉送模式（Store-and-forward、Cut-through、Fragment-free）。", "<strong>CH3 p.90–97</strong>：Frame Relay（PVC/SVC）與 ATM（53-byte cell、155Mbps）。", "<strong>CH4 p.69</strong>：RFC 4139 IPv6 前綴總表。", "<strong>CH4 p.79–94</strong>：SLAAC / Stateless & Stateful DHCPv6 / EUI-64 / Path MTU Discovery。"]}];
+
+    const STORAGE_KEY = "cn_final_quiz_v1";
+    let state = {
+      theme: "dark",
+      filter: "ALL",
+      examMode: false,
+      examSubmitted: false,
+      order: RAW_QUESTIONS.map(q => q.id),
+      optionOrders: {}, // id -> ['A','B','C','D']
+      answers: {},      // id -> 'A'|'B'|'C'|'D' (original key)
+      stars: [],          // [id, ...]
+      currentIdx: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && Array.isArray(saved.order) && saved.order.length === RAW_QUESTIONS.length) {
+          state = Object.assign(state, saved);
+        }
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️ 亮色" : "🌙 暗色";
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const qMap = new Map(RAW_QUESTIONS.map(q => [q.id, q]));
+
+    function getFilteredIds() {
+      return state.order.filter(id => {
+        const q = qMap.get(id);
+        if (state.filter === "CH3") return q.chapter === "CH3";
+        if (state.filter === "CH4") return q.chapter === "CH4";
+        if (state.filter === "WRONG") return state.answers[id] && state.answers[id] !== q.answer;
+        if (state.filter === "STAR") return state.stars.includes(id);
+        return true;
+      });
+    }
+
+    function updateCounters() {
+      let ok = 0, err = 0;
+      RAW_QUESTIONS.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans) {
+          if (ans === q.answer) ok++;
+          else err++;
+        }
+      });
+      const answered = ok + err;
+      document.getElementById("wrongChip").textContent = `錯題 (${err})`;
+      document.getElementById("starChip").textContent = `收藏 (${state.stars.length})`;
+      document.getElementById("statProg").textContent = `${answered}/${RAW_QUESTIONS.length}`;
+      if (state.examMode && !state.examSubmitted) {
+        document.getElementById("statOk").textContent = "—";
+        document.getElementById("statErr").textContent = "—";
+        document.getElementById("statRate").textContent = "交卷後顯示";
+      } else {
+        document.getElementById("statOk").textContent = ok;
+        document.getElementById("statErr").textContent = err;
+        document.getElementById("statRate").textContent = answered ? `${Math.round(ok / answered * 100)}%` : "0%";
+      }
+      document.getElementById("progFill").style.width = `${(answered / RAW_QUESTIONS.length) * 100}%`;
+
+      const submitBtn = document.getElementById("submitExamBtn");
+      if (state.examMode && !state.examSubmitted) submitBtn.classList.remove("hidden");
+      else submitBtn.classList.add("hidden");
+
+      const banner = document.getElementById("examResultBanner");
+      if (state.examMode && state.examSubmitted) {
+        const score = Math.round((ok / RAW_QUESTIONS.length) * 100);
+        banner.innerHTML = `<span>🎯 <strong>模擬考成績：${score} 分</strong>（答對 ${ok} 題 / 答錯 ${err} 題 / 未答 ${RAW_QUESTIONS.length - answered} 題）</span>
+          <button class="icon-btn" onclick="switchToWrong()">只看錯題</button>`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    window.switchToWrong = function() {
+      state.filter = "WRONG";
+      state.currentIdx = 0;
+      syncFilterChips();
+      render();
+    };
+
+    function syncFilterChips() {
+      document.querySelectorAll("#filterBar .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+    }
+
+    function render() {
+      updateCounters();
+      const ids = getFilteredIds();
+      const card = document.getElementById("questionCard");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const drawerBtn = document.getElementById("drawerBtn");
+
+      if (!ids.length) {
+        card.innerHTML = `<div class="empty-state">
+          <div style="font-size:36px;margin-bottom:8px;">🎉</div>
+          <strong>目前「${state.filter === "WRONG" ? "錯題" : "收藏"}」清單是空的！</strong>
+          <p style="font-size:13px;">點選上方「全部 (60)」繼續練習吧。</p>
+        </div>`;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        drawerBtn.textContent = "📋 0 / 0";
+        return;
+      }
+
+      if (state.currentIdx >= ids.length) state.currentIdx = ids.length - 1;
+      if (state.currentIdx < 0) state.currentIdx = 0;
+
+      const qid = ids[state.currentIdx];
+      const q = qMap.get(qid);
+      const userAns = state.answers[qid];
+      const isStarred = state.stars.includes(qid);
+      const reveal = Boolean(userAns) && (!state.examMode || state.examSubmitted);
+
+      // 選項顯示順序（支援洗牌）
+      const optOrder = state.optionOrders[qid] || ["A", "B", "C", "D"];
+      const displayLabels = ["A", "B", "C", "D"];
+      const optByKey = Object.fromEntries(q.options.map(o => [o.key, o]));
+
+      let optsHtml = "";
+      optOrder.forEach((origKey, idx) => {
+        const opt = optByKey[origKey];
+        const showLabel = displayLabels[idx];
+        let cls = "opt-btn";
+        if (reveal) {
+          if (origKey === q.answer) cls += " correct";
+          else if (origKey === userAns) cls += " wrong";
+        } else if (origKey === userAns) {
+          cls += " selected";
+        }
+        optsHtml += `<button class="${cls}" data-key="${origKey}">
+          <span class="opt-key">${showLabel}</span>
+          <span>${opt.html}</span>
+        </button>`;
+      });
+
+      let expHtml = "";
+      if (reveal) {
+        const isCorrect = userAns === q.answer;
+        const correctDispLabel = displayLabels[optOrder.indexOf(q.answer)];
+        const noteOrig = correctDispLabel !== q.answer ? `（原試卷選項 ${q.answer}）` : "";
+        expHtml = `<div class="exp-box">
+          <div class="exp-title ${isCorrect ? "ok" : "err"}">
+            <span>${isCorrect ? "✅ 答對了！" : `❌ 答錯了！正確答案是 (${correctDispLabel})${noteOrig}`}</span>
+            <span class="exp-source">出處：${q.source}</span>
+          </div>
+          ${q.explanationHtml}
+        </div>`;
+      }
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="badge">第 ${state.currentIdx + 1} / ${ids.length} 題</span>
+            <span class="badge ${q.chapter.toLowerCase()}">${q.chapter}</span>
+            <span style="font-size:12px;color:var(--muted);">原題號 #${q.id}</span>
+          </div>
+          <button class="star-btn ${isStarred ? "starred" : ""}" id="starBtn">${isStarred ? "★ 已收藏" : "☆ 收藏"}</button>
+        </div>
+        <div class="q-text">${q.questionHtml}</div>
+        <div class="options">${optsHtml}</div>
+        ${expHtml}
+      `;
+
+      card.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (reveal && !state.examMode) return; // 刷題模式已鎖定看詳解，可點「重設」再測
+          if (state.examMode && state.examSubmitted) return;
+          state.answers[qid] = btn.dataset.key;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("starBtn").addEventListener("click", () => {
+        const idx = state.stars.indexOf(qid);
+        if (idx >= 0) state.stars.splice(idx, 1);
+        else state.stars.push(qid);
+        saveState();
+        render();
+      });
+
+      prevBtn.disabled = state.currentIdx === 0;
+      nextBtn.disabled = state.currentIdx === ids.length - 1;
+      drawerBtn.textContent = `📋 ${state.currentIdx + 1} / ${ids.length}`;
+    }
+
+    function renderDrawer() {
+      const ids = getFilteredIds();
+      const grid = document.getElementById("qGrid");
+      grid.innerHTML = ids.map((id, idx) => {
+        const q = qMap.get(id);
+        const ans = state.answers[id];
+        let cls = "q-cell";
+        if (idx === state.currentIdx) cls += " current";
+        if (ans) {
+          if (state.examMode && !state.examSubmitted) cls += " picked";
+          else cls += (ans === q.answer ? " ok" : " err");
+        }
+        const star = state.stars.includes(id) ? '<span class="dot">★</span>' : "";
+        return `<button class="${cls}" data-idx="${idx}">${idx + 1}${star}</button>`;
+      }).join("");
+
+      grid.querySelectorAll(".q-cell").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentIdx = Number(btn.dataset.idx);
+          saveState();
+          document.getElementById("drawerModal").classList.remove("open");
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderNotes(keyword = "") {
+      const kw = keyword.trim().toLowerCase();
+      const box = document.getElementById("notesContainer");
+      const html = STUDY_CARDS.map((card, i) => {
+        const matchedItems = kw
+          ? card.items.filter(it => it.replace(/<[^>]+>/g, "").toLowerCase().includes(kw) || card.title.toLowerCase().includes(kw))
+          : card.items;
+        if (!matchedItems.length) return "";
+        const openAttr = (i === 0 || kw) ? "open" : "";
+        return `<details class="study-card" ${openAttr}>
+          <summary>
+            <span>${card.title}</span>
+            <span class="badge">${card.tag}</span>
+          </summary>
+          <ul class="study-ul">${matchedItems.map(it => `<li>${it}</li>`).join("")}</ul>
+        </details>`;
+      }).join("");
+      box.innerHTML = html || `<div class="empty-state">找不到包含「${keyword}」的重點</div>`;
+    }
+
+    // 事件綁定
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(); saveState();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("確定要清除所有作答紀錄（保留收藏）並重新開始嗎？")) return;
+      state.answers = {};
+      state.examSubmitted = false;
+      state.currentIdx = 0;
+      saveState(); render();
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      state.order = shuffleArr(RAW_QUESTIONS.map(q => q.id));
+      state.optionOrders = {};
+      RAW_QUESTIONS.forEach(q => {
+        state.optionOrders[q.id] = shuffleArr(["A", "B", "C", "D"]);
+      });
+      state.answers = {};
+      state.examSubmitted = false;
+      state.currentIdx = 0;
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("examModeToggle").addEventListener("change", (e) => {
+      state.examMode = e.target.checked;
+      state.examSubmitted = false;
+      saveState(); render();
+    });
+
+    document.getElementById("submitExamBtn").addEventListener("click", () => {
+      const answered = Object.keys(state.answers).length;
+      if (answered < RAW_QUESTIONS.length) {
+        if (!confirm(`目前還有 ${RAW_QUESTIONS.length - answered} 題未作答，確定要提前交卷看分數與詳解嗎？`)) return;
+      }
+      state.examSubmitted = true;
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.querySelectorAll("#filterBar .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        syncFilterChips(); saveState(); render();
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx--; saveState(); render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const ids = getFilteredIds();
+      if (state.currentIdx < ids.length - 1) {
+        state.currentIdx++; saveState(); render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("drawerBtn").addEventListener("click", () => {
+      renderDrawer();
+      document.getElementById("drawerModal").classList.add("open");
+    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("drawerModal").classList.remove("open");
+    });
+    document.getElementById("drawerModal").addEventListener("click", (e) => {
+      if (e.target.id === "drawerModal") e.target.classList.remove("open");
+    });
+
+    // 分頁切換
+    const tabQuiz = document.getElementById("tabQuiz");
+    const tabNotes = document.getElementById("tabNotes");
+    const viewQuiz = document.getElementById("viewQuiz");
+    const viewNotes = document.getElementById("viewNotes");
+    const bottomNav = document.getElementById("bottomNav");
+
+    tabQuiz.addEventListener("click", () => {
+      tabQuiz.classList.add("active"); tabNotes.classList.remove("active");
+      viewQuiz.classList.remove("hidden"); viewNotes.classList.add("hidden");
+      bottomNav.classList.remove("hidden");
+    });
+    tabNotes.addEventListener("click", () => {
+      tabNotes.classList.add("active"); tabQuiz.classList.remove("active");
+      viewNotes.classList.remove("hidden"); viewQuiz.classList.add("hidden");
+      bottomNav.classList.add("hidden");
+    });
+
+    document.getElementById("noteSearch").addEventListener("input", (e) => renderNotes(e.target.value));
+
+    // 鍵盤左右鍵切換題目（電腦版方便用）
+    document.addEventListener("keydown", (e) => {
+      if (viewQuiz.classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+    });
+
+    // 初始化
+    loadState();
+    document.getElementById("examModeToggle").checked = state.examMode;
+    syncFilterChips();
+    render();
+    renderNotes();
+  </script>
+</body>
+</html>
